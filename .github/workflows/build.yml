@@ -1,0 +1,11 @@
+# A build that fails where the branch has the file fail/build (MY CENTER's recordings of GitHub Actions answers)
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f fail/build ]; then echo "failed on purpose"; exit 1; fi; echo ok

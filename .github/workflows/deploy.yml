@@ -1,0 +1,10 @@
+# A deploy that waits for approval in the environment "staging" (its required reviewer: the repository's owner)
+name: Deploy to staging
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo deployed
